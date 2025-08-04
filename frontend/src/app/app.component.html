@@ -1,0 +1,67 @@
+<div class="weather-app">
+  <mat-toolbar color="primary" class="app-header">
+    <mat-icon>wb_sunny</mat-icon>
+    <span>Weather Dashboard</span>
+  </mat-toolbar>
+
+  <div class="container">
+    <mat-card class="search-card">
+      <mat-card-header>
+        <mat-card-title>Search Weather</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Enter city name</mat-label>
+          <input matInput [(ngModel)]="cityName" (keyup.enter)="searchWeather()">
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+        <button mat-raised-button color="primary" (click)="searchWeather()" [disabled]="loading">
+          <mat-icon>search</mat-icon>
+          Search Weather
+        </button>
+      </mat-card-content>
+    </mat-card>
+
+    <div *ngIf="loading" class="loading">
+      <mat-spinner></mat-spinner>
+      <p>Loading weather data...</p>
+    </div>
+
+    <mat-card *ngIf="weather && !loading" class="weather-card">
+      <mat-card-header>
+        <div mat-card-avatar class="weather-icon">
+          <img [src]="getWeatherIconUrl(weather.icon)" [alt]="weather.description">
+        </div>
+        <mat-card-title>{{weather.city}}, {{weather.country}}</mat-card-title>
+        <mat-card-subtitle>{{weather.description}}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="weather-info">
+          <div class="temperature">
+            <span class="temp-value">{{weather.temperature | number:'1.0-1'}}</span>
+            <span class="temp-unit">°C</span>
+          </div>
+          <div class="weather-details">
+            <div class="detail-item">
+              <mat-icon>water_drop</mat-icon>
+              <span>Humidity: {{weather.humidity}}%</span>
+            </div>
+            <div class="detail-item">
+              <mat-icon>air</mat-icon>
+              <span>Wind: {{weather.wind_speed}} m/s</span>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card *ngIf="error" class="error-card">
+      <mat-card-content>
+        <div class="error-content">
+          <mat-icon color="warn">error</mat-icon>
+          <p>{{error}}</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
